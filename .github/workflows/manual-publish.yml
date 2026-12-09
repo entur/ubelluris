@@ -25,7 +25,7 @@ jobs:
           java-version: 21.0.13
       - name: Build with gradle
         run: ./gradlew shadowJar
-      - uses: actions/upload-artifact@v4.6.2
+      - uses: actions/upload-artifact@v7.0.2
         with:
           path: build/libs/*.jar
           name: artifact
