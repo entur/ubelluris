@@ -55,4 +55,5 @@ data class TimetableFilterFeatures(
     val lineOperatorEnricher: Boolean = true,
     val pruneUnreferencedEntities: Boolean = true,
     val useSalesData: Boolean = true,
+    val inclusiveOperatingPeriodToDate: Boolean = true,
 )

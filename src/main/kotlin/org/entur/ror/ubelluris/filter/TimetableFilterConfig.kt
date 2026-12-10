@@ -11,6 +11,7 @@ import org.entur.ror.ubelluris.model.SalesData
 import org.entur.ror.ubelluris.sales.SalesEnrichmentPlanner
 import org.entur.ror.ubelluris.sax.handlers.BookWhenFilterHandler
 import org.entur.ror.ubelluris.sax.handlers.EmptyMembersFilterHandler
+import org.entur.ror.ubelluris.sax.handlers.OperatingPeriodToDateHandler
 import org.entur.ror.ubelluris.sax.handlers.PublicationTimestampHandler
 import org.entur.ror.ubelluris.sax.handlers.SalesOperatingDaysHandler
 import org.entur.ror.ubelluris.sax.handlers.ServiceJourneyInterchangeDeduplicationHandler
@@ -138,6 +139,13 @@ class TimetableFilterConfig(
             }
             SalesOperatingDaysHandler.handledPaths.forEach { path ->
                 handlerMap[path] = salesOperatingDaysHandler
+            }
+        }
+
+        if (features.inclusiveOperatingPeriodToDate) {
+            val operatingPeriodToDateHandler = OperatingPeriodToDateHandler()
+            OperatingPeriodToDateHandler.handledPaths.forEach { path ->
+                handlerMap[path] = operatingPeriodToDateHandler
             }
         }
 
