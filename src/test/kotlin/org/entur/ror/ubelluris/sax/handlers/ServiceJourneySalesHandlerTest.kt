@@ -178,6 +178,20 @@ class ServiceJourneySalesHandlerTest {
     }
 
     @Test
+    fun shouldWriteInclusiveToDateOfKeptOperatingPeriodAndMatchWithExclusiveToDate() {
+        // The input ToDate 2026-11-16 is a Monday. It is exclusive, so the converted ServiceJourney does not operate on it.
+        writeTimetableLineFile("line_matched.xml", "SE:100:Line:1", trainNr = "100", dayTypeRef = "SE:100:DayType:mondays")
+        writeTimetableLineFile("line_unmatched.xml", "SE:100:Line:2", trainNr = "200", dayTypeRef = "SE:100:DayType:mondays")
+
+        filter()
+
+        assertThat(salesEnrichment().operatingDays.map { it.date }).containsExactly(LocalDate.parse("2026-11-02"))
+        val operatingPeriod = readSharedServiceCalendarFrame().getDescendants(Filters.element("OperatingPeriod", namespace)).single()
+        assertThat(operatingPeriod.getChildText("FromDate", namespace)).isEqualTo("2026-11-02T00:00:00")
+        assertThat(operatingPeriod.getChildText("ToDate", namespace)).isEqualTo("2026-11-15T23:59:59")
+    }
+
+    @Test
     fun shouldNotMatchAnyServiceJourneyWithoutSalesData() {
         writeTimetableLineFile("line_matched.xml", "SE:100:Line:1", trainNr = "100", dayTypeRef = "SE:100:DayType:mondays")
         val unpatchedFilterConfig =
