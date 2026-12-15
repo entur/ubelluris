@@ -117,6 +117,7 @@ class TimetableFilterConfigTest {
                         lineOperatorEnricher = false,
                         pruneUnreferencedEntities = false,
                         useSalesData = false,
+                        inclusiveOperatingPeriodToDate = false,
                     ),
             )
 
