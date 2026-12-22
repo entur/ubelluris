@@ -11,8 +11,8 @@ class UbellurisApplicationTest {
 
         assertThat(paths).containsExactlyInAnyOrderEntriesOf(
             mapOf(
-                "sl" to "/artifacts/input/timetable/sl.zip",
-                "vt" to "/artifacts/input/timetable/vt.zip",
+                "sl" to Path.of("/artifacts/input/timetable/sl.zip").toString(),
+                "vt" to Path.of("/artifacts/input/timetable/vt.zip").toString(),
             ),
         )
     }
@@ -21,6 +21,6 @@ class UbellurisApplicationTest {
     fun `timetableBlobPaths keeps a relative input path relative`() {
         val paths = timetableBlobPaths(listOf("sl"), Path.of("2026/01/01/timetable"))
 
-        assertThat(paths).containsExactlyEntriesOf(mapOf("sl" to "2026/01/01/timetable/sl.zip"))
+        assertThat(paths).containsExactlyEntriesOf(mapOf("sl" to Path.of("2026/01/01/timetable/sl.zip").toString()))
     }
 }

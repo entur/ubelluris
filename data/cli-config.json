@@ -41,6 +41,7 @@
     "emptyGroupOfStopPlacesMembersFilter" : true,
     "lineOperatorEnricher" : true,
     "pruneUnreferencedEntities" : true,
-    "useSalesData" : true
+    "useSalesData" : true,
+    "inclusiveOperatingPeriodToDate" : true
   }
 }
